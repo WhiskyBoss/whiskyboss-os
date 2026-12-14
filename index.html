@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Kavalan OS — 第 1001 個網站。在瀏覽器中運行的作業系統，內建 Kavalan 程式語言與 IDE、試算表、城市模擬與虛擬檔案系統。">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Kavalan OS — 第 1001 個網站">
+  <meta property="og:description" content="瀏覽器裡的作業系統：自製程式語言與虛擬機、試算表、城市模擬、終端機與虛擬檔案系統。">
+  <meta property="og:type" content="website">
+  <title>Kavalan OS — 第 1001 個網站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%83%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/os.css">
+</head>
+<body data-wallpaper="aurora">
+  <!-- 開機畫面：desktop.js 負責進度動畫，約 900ms 後切換至桌面 -->
+  <div id="kos-boot" role="status" aria-live="polite" aria-label="Kavalan OS 開機中">
+    <div class="kos-boot-inner">
+      <div class="kos-boot-logo" aria-hidden="true">🥃</div>
+      <h1 class="kos-boot-title">Kavalan <span>OS</span></h1>
+      <p class="kos-boot-subtitle">第 1001 個網站 · Site #1001</p>
+      <div class="kos-boot-track" aria-hidden="true">
+        <div id="kos-boot-bar"></div>
+      </div>
+      <p id="kos-boot-status">載入核心…</p>
+      <p class="kos-boot-fallback">
+        若畫面停留在此超過數秒，可能是 JavaScript 尚未啟用，
+        或瀏覽器不支援本系統所需的現代 JavaScript 語法。
+        建議使用最新版 Chrome、Edge、Firefox 或 Safari 重新整理頁面。
+      </p>
+      <p class="kos-boot-disclaimer">
+        本站為非營利教育與資訊用途的瀏覽器模擬作品，並非真實作業系統；
+        所有檔案僅儲存在您的瀏覽器本機（localStorage），不會上傳至任何伺服器。
+        模擬數據均為示意，不構成任何專業建議。未滿十八歲禁止飲酒。
+      </p>
+    </div>
+  </div>
+
+  <!-- 桌面：開機完成前隱藏，由 desktop.js 顯示並填入內容 -->
+  <main id="kos-desktop" hidden aria-label="Kavalan OS 桌面">
+    <div id="kos-icons" role="listbox" aria-label="桌面圖示"></div>
+    <div id="kos-windows" aria-label="視窗區域"></div>
+
+    <section id="kos-startmenu" hidden aria-label="開始選單">
+      <header class="kos-start-header">
+        <div class="kos-start-avatar" id="kos-start-avatar" aria-hidden="true">🥃</div>
+        <div class="kos-start-user">
+          <strong id="kos-start-username">user</strong>
+          <span>Kavalan OS 使用者</span>
+        </div>
+      </header>
+      <div class="kos-start-search-wrap">
+        <span class="kos-start-search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="kos-start-search"
+          class="kos-start-search"
+          type="search"
+          placeholder="搜尋應用程式…"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="搜尋應用程式">
+      </div>
+      <div id="kos-start-grid" class="kos-start-grid" role="listbox" aria-label="應用程式清單"></div>
+      <footer class="kos-start-footer">
+        <button type="button" class="kos-start-power" id="kos-power-restart">
+          <span aria-hidden="true">↻</span> 重新啟動
+        </button>
+        <button type="button" class="kos-start-power" id="kos-power-shutdown">
+          <span aria-hidden="true">⏻</span> 關機
+        </button>
+        <button type="button" class="kos-start-power kos-start-power-danger" id="kos-power-reset">
+          <span aria-hidden="true">⚠</span> 恢復原廠設定
+        </button>
+      </footer>
+    </section>
+
+    <section id="kos-notify-panel" hidden aria-label="通知中心">
+      <header class="kos-notify-header">
+        <h2>通知中心</h2>
+        <button type="button" id="kos-notify-clear" class="kos-notify-clear">清除全部</button>
+      </header>
+      <div id="kos-notify-list" class="kos-notify-list"></div>
+      <p id="kos-notify-empty" class="kos-empty">目前沒有通知</p>
+    </section>
+
+    <footer id="kos-taskbar" aria-label="工作列">
+      <button type="button" id="kos-start-btn" class="kos-start-btn" aria-haspopup="true" aria-expanded="false" title="開始（Super 鍵）">
+        <span class="kos-start-btn-logo" aria-hidden="true">🥃</span>
+        <span class="kos-start-btn-text">開始</span>
+      </button>
+      <nav id="kos-task-pins" class="kos-task-pins" aria-label="釘選的應用程式"></nav>
+      <div class="kos-task-sep" aria-hidden="true"></div>
+      <div id="kos-task-windows" class="kos-task-windows" aria-label="執行中的視窗"></div>
+      <div class="kos-tray">
+        <button type="button" id="kos-bell" class="kos-bell" title="通知中心" aria-label="通知中心" aria-expanded="false">
+          <span aria-hidden="true">🔔</span>
+          <span id="kos-bell-badge" class="kos-bell-badge" hidden>0</span>
+        </button>
+        <button type="button" id="kos-clock" class="kos-clock" title="目前時間">
+          <span id="kos-clock-time">--:--</span>
+          <span id="kos-clock-date"></span>
+        </button>
+        <button type="button" id="kos-show-desktop" class="kos-show-desktop" title="顯示桌面" aria-label="顯示桌面"></button>
+      </div>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="kos-noscript">
+      <div class="kos-noscript-box">
+        <div class="kos-noscript-logo" aria-hidden="true">🥃</div>
+        <h1>Kavalan OS 需要 JavaScript</h1>
+        <p>
+          本系統（包含視窗管理、虛擬檔案系統、Kavalan 程式語言、
+          試算表與城市模擬）完全在您的瀏覽器中以 JavaScript 執行。
+          請啟用 JavaScript 後重新整理頁面。
+        </p>
+        <p class="kos-noscript-small">
+          本站為非營利教育用途；未滿十八歲禁止飲酒。
+        </p>
+      </div>
+    </div>
+  </noscript>
+
+  <!-- 載入順序依 SPEC.md 契約，請勿任意更動 -->
+  <script src="js/kernel.js"></script>
+  <script src="js/vfs.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/wm.js"></script>
+  <script src="js/desktop.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/apps-files.js"></script>
+  <script src="js/apps-small.js"></script>
+  <script src="js/lang-lexer.js"></script>
+  <script src="js/lang-parser.js"></script>
+  <script src="js/lang-compiler.js"></script>
+  <script src="js/lang-vm.js"></script>
+  <script src="js/lang-stdlib.js"></script>
+  <script src="js/lang-ide.js"></script>
+  <script src="js/sheet-engine.js"></script>
+  <script src="js/sheet-functions.js"></script>
+  <script src="js/sheet-charts.js"></script>
+  <script src="js/sheet-ui.js"></script>
+  <script src="js/city-sim.js"></script>
+  <script src="js/city-render.js"></script>
+  <script src="js/city-ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.KOS && KOS.boot) KOS.boot();
+    });
+  </script>
+</body>
+</html>
