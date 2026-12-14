@@ -1,9 +1,9 @@
 # Kavalan OS — 第 1001 個網站
 
-**Live: https://kavalan-whisky.github.io/kavalan-os/**
+**Live: https://whiskyboss.github.io/kavalan-os/**
 
 A complete operating system that runs in your browser — site #1001 in the
-Kavalan-Whisky collection, and a 10,000-line challenge that ended at
+WhiskyBoss collection, and a 10,000-line challenge that ended at
 **33,093 lines** of hand-written code (HTML + CSS + JS, zero dependencies,
 no build step).
 
