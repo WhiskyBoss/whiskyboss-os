@@ -1,6 +1,6 @@
-# Kavalan OS — 第 1001 個網站
+# WhiskyBoss OS — 第 1001 個網站
 
-**Live: https://whiskyboss.github.io/kavalan-os/**
+**Live: https://whiskyboss.github.io/whiskyboss-os/**
 
 A complete operating system that runs in your browser — site #1001 in the
 WhiskyBoss collection, and a 10,000-line challenge that ended at
@@ -14,14 +14,14 @@ no build step).
   and a persistent virtual filesystem (localStorage) shared by every app.
 - **Terminal** — 60 commands with pipes, redirects, variables, tab
   completion. Try `neofetch`, `kv run ~/Programs/fib.kv`, `ls ~/Programs | wc -l`.
-- **Kavalan Lang** — a programming language built from scratch: lexer,
+- **WhiskyBoss Lang** — a programming language built from scratch: lexer,
   parser, bytecode compiler, stack VM with mark-sweep GC, standard library,
   IDE with syntax highlighting + autocomplete, and a debugger with
   breakpoints/stepping/locals/heap stats. Programs can read/write the VFS.
-- **Kavalan Sheet** — spreadsheet with formula engine, dependency-graph
+- **WhiskyBoss Sheet** — spreadsheet with formula engine, dependency-graph
   recalc, cycle detection, 149 functions, formatting, conditional
   formatting, charts, CSV import/export, undo/redo.
-- **Kavalan City** — city simulator: zoning, roads/traffic, power & water
+- **WhiskyBoss City** — city simulator: zoning, roads/traffic, power & water
   grids, services coverage, RCI demand, monthly budget, loans, disasters,
   overlays, graphs. Exports its budget as a `.sheet` file.
 - **Small apps** — file manager, text editor, paint, calculator, chiptune
@@ -61,3 +61,8 @@ Non-profit, educational use only. Simulated models (city, system monitor,
 etc.) are illustrative （示意） and do not represent real data or professional
 advice. Spreadsheet examples are not investment advice.
 未滿十八歲禁止飲酒。
+
+## Copyright
+
+Copyright © WhiskyBoss. All rights reserved. No copying, modification,
+or redistribution without permission; licensing inquiries via GitHub issue.
